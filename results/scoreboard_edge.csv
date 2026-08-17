@@ -1,0 +1,5 @@
+# Jetson (TensorRT) — pending device window. Intel results are in scoreboard_edge_intel.csv
+tag,engine,size_mb,lat_p50_ms,lat_p95_ms,top1
+EDGE-trt-fp32,pending-device,,,,
+EDGE-trt-fp16,pending-device,,,,
+EDGE-trt-int8,pending-device,,,,

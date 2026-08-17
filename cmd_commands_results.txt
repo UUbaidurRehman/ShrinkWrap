@@ -1,0 +1,225 @@
+Installing collected packages: openvino-telemetry, tabulate, pydot, pillow, numpy, ninja, torch, openvino, ml_dtypes, torchvision, onnx, nncf
+   ----------------------------------------  0/12 [openvino-telemetry]  WARNING: The script opt_in_out.exe is installed in 'C:\Users\ubaid\AppData\Roaming\Python\Python313\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+   ---  WARNING: The script tabulate.exe is installed in 'C:\Users\ubaid\AppData\Roaming\Python\Python313\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  Attempting uninstall: pillow
+    Found existing installation: pillow 12.0.0
+    Uninstalling pillow-12.0.0:
+      Successfully uninstalled pillow-12.0.0
+  Attempting uninstall: numpy
+    Found existing installation: numpy 2.2.6
+    Uninstalling numpy-2.2.6:
+      Successfully uninstalled numpy-2.2.6
+  WARNING: The scripts f2py.exe and numpy-config.exe are installed in 'C:\Users\ubaid\AppData\Roaming\Python\Python313\Scripts' which is not on PATH.
+
+  Attempting uninstall: torch
+    Found existing installation: torch 2.9.1
+    Uninstalling torch-2.9.1:
+      Successfully uninstalled torch-2.9.1
+   -------------------- -------------------  6/12 [torch]  WARNING: The scripts torchfrtrace.exe and torchrun.exe are installed in 'C:\Users\ubaid\AppData\Roaming\Python\Python313\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+   ----------------------- ----------------  7/12 [openvino]  WARNING: The scripts benchmark_app.exe and ovc.exe are installed in 'C:\Users\ubaid\AppData\Roaming\Python\Python313\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  Attempting uninstall: torchvision
+    Found existing installation: torchvision 0.24.1
+    Uninstalling torchvision-0.24.1:
+      Successfully uninstalled torchvision-0.24.1
+   --------------------------------- ------ 10/12 [onnx]  WARNING: The scripts backend-test-tools.exe, check-model.exe and check-node.exe are installed in 'C:\Users\ubaid\AppData\Roaming\Python\Python313\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+opencv-python 4.12.0.88 requires numpy<2.3.0,>=2; python_version >= "3.9", but you have numpy 2.4.6 which is incompatible.
+torchaudio 2.9.1 requires torch==2.9.1, but you have torch 2.13.0 which is incompatible.
+Successfully installed ml_dtypes-0.6.0 ninja-1.13.0 nncf-3.3.0 numpy-2.4.6 onnx-1.22.0 openvino-2026.3.0 openvino-telemetry-2025.2.0 pillow-12.3.0 pydot-3.0.4 tabulate-0.10.0 torch-2.13.0 torchvision-0.28.0
+
+[notice] A new release of pip is available: 26.1.1 -> 26.2.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+F:\Model_to_production\shrinkwrap\openvino>numpy.__version__
+'numpy.__version__' is not recognized as an internal or external command,
+operable program or batch file.
+
+F:\Model_to_production\shrinkwrap\openvino>pip show numpy
+Name: numpy
+Version: 2.4.6
+Summary: Fundamental package for array computing in Python
+Home-page: https://numpy.org
+Author: Travis E. Oliphant et al.
+Author-email:
+License-Expression: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0
+Location: C:\Users\ubaid\AppData\Roaming\Python\Python313\site-packages
+Requires:
+Required-by: contourpy, matplotlib, ml_dtypes, nncf, onnx, opencv-python, openvino, pandas, scikit-learn, scipy, tensorboard, torchvision, ultralytics, ultralytics-thop
+
+F:\Model_to_production\shrinkwrap\openvino>python convert_and_quantize.py --onnx shrinkwrap_s1c_simplified.onnx --data F:\Model_to_production\results\imagenette_val\val
+OpenVINO 2026.3.0-22451-8a17657b995-releases/2026/3
+saved  ov_models\r18_fp32.xml
+saved  ov_models\r18_fp16.xml   (FP16 weights)
+calibrating INT8 on 300 images...
+Traceback (most recent call last):
+  File "F:\Model_to_production\shrinkwrap\openvino\convert_and_quantize.py", line 110, in <module>
+    main()
+    ~~~~^^
+  File "F:\Model_to_production\shrinkwrap\openvino\convert_and_quantize.py", line 96, in main
+    int8_model = nncf.quantize(model, calibration_dataset)        # the whole INT8 step
+  File "C:\Users\ubaid\AppData\Roaming\Python\Python313\site-packages\nncf\telemetry\decorator.py", line 81, in wrapped
+    retval = fn(*args, **kwargs)
+  File "C:\Users\ubaid\AppData\Roaming\Python\Python313\site-packages\nncf\quantization\quantize_model.py", line 188, in quantize
+    return quantize_impl(  # type: ignore[no-any-return]
+        model=model,
+    ...<8 lines>...
+        advanced_parameters=advanced_parameters,
+    )
+  File "C:\Users\ubaid\AppData\Roaming\Python\Python313\site-packages\nncf\openvino\quantization\quantize_model.py", line 351, in quantize_impl
+    return quantize_fn(
+        model=model,
+    ...<8 lines>...
+        advanced_parameters=advanced_parameters,
+    )
+  File "C:\Users\ubaid\AppData\Roaming\Python\Python313\site-packages\nncf\openvino\quantization\quantize_model.py", line 171, in native_quantize_impl
+    quantized_model = quantization_algorithm.apply(model, graph, dataset=calibration_dataset)
+  File "C:\Users\ubaid\AppData\Roaming\Python\Python313\site-packages\nncf\quantization\algorithms\post_training\algorithm.py", line 113, in apply
+    return self._pipeline.run_from_step(model, dataset, graph, 0, step_index_to_statistics)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\ubaid\AppData\Roaming\Python\Python313\site-packages\nncf\quantization\algorithms\pipeline.py", line 160, in run_from_step
+    statistic_points = self.get_statistic_points_for_step(step_index, step_model, step_graph)
+  File "C:\Users\ubaid\AppData\Roaming\Python\Python313\site-packages\nncf\quantization\algorithms\pipeline.py", line 185, in get_statistic_points_for_step
+    for statistic_points in algorithm.get_statistic_points(model, graph).values():
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\ubaid\AppData\Roaming\Python\Python313\site-packages\nncf\quantization\algorithms\min_max\algorithm.py", line 1104, in get_statistic_points
+    quantization_target_points, _ = self._get_quantization_target_points(model, graph)
+                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\ubaid\AppData\Roaming\Python\Python313\site-packages\nncf\quantization\algorithms\min_max\algorithm.py", line 877, in _get_quantization_target_points
+    quantizer_setup = self.find_quantization_setup(model, nncf_graph)
+  File "C:\Users\ubaid\AppData\Roaming\Python\Python313\site-packages\nncf\quantization\algorithms\min_max\algorithm.py", line 833, in find_quantization_setup
+    quantizer_setup = self._get_quantizer_setup(nncf_graph, inference_nncf_graph, hw_patterns, ignored_patterns)
+  File "C:\Users\ubaid\AppData\Roaming\Python\Python313\site-packages\nncf\quantization\algorithms\min_max\algorithm.py", line 719, in _get_quantizer_setup
+    quantization_proposal = solver.run_on_ip_graph(ip_graph, self._backend_entity.elementwise_metatypes)
+  File "C:\Users\ubaid\AppData\Roaming\Python\Python313\site-packages\nncf\common\quantization\quantizer_propagation\solver.py", line 469, in run_on_ip_graph
+    quant_prop_graph = QuantizerPropagationStateGraph(ip_graph, self._ignored_scopes, self._target_scopes)
+  File "C:\Users\ubaid\AppData\Roaming\Python\Python313\site-packages\networkx\utils\decorators.py", line 784, in func
+    return argmap._lazy_compile(__wrapper)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+TypeError: DiGraph.__new__() takes from 1 to 2 positional arguments but 4 were given
+
+F:\Model_to_production\shrinkwrap\openvino>python -c "import openvino, nncf, networkx; print('OpenVINO:', openvino.__version__); print('NNCF:', nncf.__version__); print('NetworkX:', networkx.__version__)"
+OpenVINO: 2026.3.0-22451-8a17657b995-releases/2026/3
+NNCF: 3.3.0
+NetworkX: 3.6
+
+F:\Model_to_production\shrinkwrap\openvino>
+F:\Model_to_production\shrinkwrap\openvino>pip show openvino nncf networkx
+Name: openvino
+Version: 2026.3.0
+Summary: OpenVINO(TM) Runtime
+Home-page: https://docs.openvino.ai/2023.0/index.html
+Author:
+Author-email: OpenVINO Developers <openvino@intel.com>
+License-Expression: Apache-2.0
+Location: C:\Users\ubaid\AppData\Roaming\Python\Python313\site-packages
+Requires: numpy, openvino-telemetry
+Required-by:
+---
+Name: nncf
+Version: 3.3.0
+Summary: Neural Networks Compression Framework
+Home-page: https://github.com/openvinotoolkit/nncf
+Author: Intel
+Author-email: maksim.proshin@intel.com
+License-Expression: Apache-2.0
+Location: C:\Users\ubaid\AppData\Roaming\Python\Python313\site-packages
+Requires: networkx, ninja, numpy, openvino-telemetry, packaging, psutil, pydot, rich, safetensors, scikit-learn, scipy, tabulate
+Required-by:
+---
+Name: networkx
+Version: 3.6
+Summary: Python package for creating and manipulating graphs and networks
+Home-page: https://networkx.org/
+Author:
+Author-email: Aric Hagberg <hagberg@lanl.gov>
+License-Expression: BSD-3-Clause
+Location: C:\Users\ubaid\AppData\Roaming\Python\Python313\site-packages
+Requires:
+Required-by: nncf, torch
+
+F:\Model_to_production\shrinkwrap\openvino>
+F:\Model_to_production\shrinkwrap\openvino>python -m pip install "networkx<3.5"
+Defaulting to user installation because normal site-packages is not writeable
+Collecting networkx<3.5
+  Downloading networkx-3.4.2-py3-none-any.whl.metadata (6.3 kB)
+Downloading networkx-3.4.2-py3-none-any.whl (1.7 MB)
+   ---------------------------------------- 1.7/1.7 MB 1.1 MB/s  0:00:01
+Installing collected packages: networkx
+  Attempting uninstall: networkx
+    Found existing installation: networkx 3.6
+    Uninstalling networkx-3.6:
+      Successfully uninstalled networkx-3.6
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+torchaudio 2.9.1 requires torch==2.9.1, but you have torch 2.13.0 which is incompatible.
+Successfully installed networkx-3.4.2
+
+[notice] A new release of pip is available: 26.1.1 -> 26.2.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+F:\Model_to_production\shrinkwrap\openvino>pip show pytorch
+WARNING: Package(s) not found: pytorch
+
+F:\Model_to_production\shrinkwrap\openvino>pip show PyTorch
+WARNING: Package(s) not found: PyTorch
+
+F:\Model_to_production\shrinkwrap\openvino>pip show torch
+Name: torch
+Version: 2.13.0
+Summary: Tensors and Dynamic neural networks in Python with strong GPU acceleration
+Home-page: https://pytorch.org
+Author:
+Author-email: PyTorch Team <packages@pytorch.org>
+License-Expression: Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND MIT
+Location: C:\Users\ubaid\AppData\Roaming\Python\Python313\site-packages
+Requires: filelock, fsspec, jinja2, networkx, setuptools, sympy, typing-extensions
+Required-by: timm, torchaudio, torchvision, ultralytics, ultralytics-thop
+
+F:\Model_to_production\shrinkwrap\openvino>python convert_and_quantize.py --onnx shrinkwrap_s1c_simplified.onnx --data F:\Model_to_production\results\imagenette_val\val
+OpenVINO 2026.3.0-22451-8a17657b995-releases/2026/3
+saved  ov_models\r18_fp32.xml
+saved  ov_models\r18_fp16.xml   (FP16 weights)
+calibrating INT8 on 300 images...
+Statistics collection ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 300/300 • 0:00:33 • 0:00:00
+Applying Fast Bias correction ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 21/21 • 0:00:02 • 0:00:00
+saved  ov_models\r18_int8.xml   (INT8, NNCF-calibrated)
+
+Done. Next - benchmark each on your Intel hardware:
+  python ov_benchmark.py --model ov_models/r18_fp32.xml --device CPU --tag EDGE-ov-fp32 --data val/
+  python ov_benchmark.py --model ov_models/r18_fp16.xml --device CPU --tag EDGE-ov-fp16 --data val/
+  python ov_benchmark.py --model ov_models/r18_int8.xml --device CPU --tag EDGE-ov-int8 --data val/
+  # swap --device GPU for the Intel iGPU, or NPU on Core Ultra chips
+
+
+F:\Model_to_production\shrinkwrap\openvino>python ov_benchmark.py --model ov_models/r18_fp16.xml --device CPU --tag EDGE-ov-fp16 --data F:\Model_to_production\results\imagenette_val\val
+OpenVINO 2026.3.0-22451-8a17657b995-releases/2026/3 | available devices: ['CPU']
+
+=== EDGE-ov-fp16  [r18_fp16.xml on CPU] ===
+  IR size      11.01 MB (.xml + .bin)
+  latency      p50 23.26 ms | p95 42.40 ms  (batch 1, 100 runs)
+  top-1        94.78%
+  -> scoreboard_edge_intel.csv
+
+F:\Model_to_production\shrinkwrap\openvino>python ov_benchmark.py --model ov_models/r18_fp32.xml --device CPU --tag EDGE-ov-fp32 --data F:\Model_to_production\results\imagenette_val\val
+OpenVINO 2026.3.0-22451-8a17657b995-releases/2026/3
+
+=== EDGE-ov-fp32  [r18_fp32.xml on CPU] ===
+  IR size      21.91 MB (.xml + .bin)
+  latency      p50 48.84 ms | p95 165.96 ms  (batch 1, 100 runs)
+  top-1        94.78%
+  -> scoreboard_edge_intel.csv
+
+F:\Model_to_production\shrinkwrap\openvino>python ov_benchmark.py --model ov_models/r18_int8.xml --device CPU --tag EDGE-ov-int8 --data F:\Model_to_production\results\imagenette_val\val
+OpenVINO 2026.3.0-22451-8a17657b995-releases/2026/3
+
+=== EDGE-ov-int8  [r18_int8.xml on CPU] ===
+  IR size      5.64 MB (.xml + .bin)
+  latency      p50 15.09 ms | p95 30.17 ms  (batch 1, 100 runs)
+  top-1        94.57%
+  -> scoreboard_edge_intel.csv
+
+F:\Model_to_production\shrinkwrap\openvino>

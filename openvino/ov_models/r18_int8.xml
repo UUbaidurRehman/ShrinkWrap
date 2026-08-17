@@ -1,0 +1,5021 @@
+<?xml version="1.0"?>
+<net name="onnx_Frontend_IR" version="11">
+	<layers>
+		<layer id="0" name="input" type="Parameter" version="opset1">
+			<data shape="?,3,224,224" element_type="f32" />
+			<output>
+				<port id="0" precision="FP32" names="input">
+					<dim>-1</dim>
+					<dim>3</dim>
+					<dim>224</dim>
+					<dim>224</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="1" name="input/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="0" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="2" name="input/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="4" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="3" name="input/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="0" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="4" name="input/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="4" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="5" name="input/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>3</dim>
+					<dim>224</dim>
+					<dim>224</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>3</dim>
+					<dim>224</dim>
+					<dim>224</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="6" name="Constant_127795" type="Const" version="opset1">
+			<data element_type="i8" shape="44, 3, 7, 7" offset="8" size="6468" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="7" name="Convert_127796" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="8" name="Constant_127797" type="Const" version="opset1">
+			<data element_type="f32" shape="44, 1, 1, 1" offset="6476" size="176" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="9" name="node_Conv_292/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="10" name="node_Conv_292/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="2, 2" dilations="1, 1" pads_begin="3, 3" pads_end="3, 3" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>3</dim>
+					<dim>224</dim>
+					<dim>224</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>112</dim>
+					<dim>112</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="11" name="Reshape_15" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 44, 1, 1" offset="6652" size="176" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="12" name="node_Conv_292" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>112</dim>
+					<dim>112</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>112</dim>
+					<dim>112</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="13" name="node_relu" type="ReLU" version="opset1">
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>112</dim>
+					<dim>112</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32" names="relu">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>112</dim>
+					<dim>112</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="14" name="node_relu/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="15" name="node_relu/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6832" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="16" name="node_relu/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="17" name="node_relu/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6832" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="18" name="node_relu/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>112</dim>
+					<dim>112</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>112</dim>
+					<dim>112</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="19" name="node_max_pool2d" type="MaxPool" version="opset8">
+			<data strides="2, 2" dilations="1, 1" pads_begin="1, 1" pads_end="1, 1" kernel="3, 3" rounding_type="floor" auto_pad="explicit" index_element_type="i64" axis="0" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>112</dim>
+					<dim>112</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32" names="max_pool2d">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+				<port id="2" precision="I64">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="20" name="Constant_127799" type="Const" version="opset1">
+			<data element_type="i8" shape="44, 44, 3, 3" offset="6836" size="17424" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="21" name="Convert_127800" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="22" name="Constant_127801" type="Const" version="opset1">
+			<data element_type="f32" shape="44, 1, 1, 1" offset="24260" size="176" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="23" name="node_Conv_294/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="24" name="node_Conv_294/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="1, 1" dilations="1, 1" pads_begin="1, 1" pads_end="1, 1" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="25" name="Reshape_32" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 44, 1, 1" offset="24436" size="176" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="26" name="node_Conv_294" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem_3">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="27" name="node_relu_1" type="ReLU" version="opset1">
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32" names="relu_1">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="28" name="node_relu_1/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="29" name="node_relu_1/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="24612" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="30" name="node_relu_1/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="31" name="node_relu_1/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="24612" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="32" name="node_relu_1/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="33" name="Constant_127803" type="Const" version="opset1">
+			<data element_type="i8" shape="44, 44, 3, 3" offset="24616" size="17424" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="34" name="Convert_127804" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="35" name="Constant_127805" type="Const" version="opset1">
+			<data element_type="f32" shape="44, 1, 1, 1" offset="42040" size="176" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="36" name="node_Conv_296/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="37" name="node_Conv_296/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="1, 1" dilations="1, 1" pads_begin="1, 1" pads_end="1, 1" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="38" name="Reshape_48" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 44, 1, 1" offset="42216" size="176" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="39" name="node_Conv_296" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem_6">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="40" name="node_Conv_296/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="42392" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="41" name="node_Conv_296/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="42396" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="42" name="node_Conv_296/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="42392" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="43" name="node_Conv_296/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="42396" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="44" name="node_Conv_296/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="45" name="node_add_65" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="add_65">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="46" name="node_relu_2" type="ReLU" version="opset1">
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32" names="relu_2">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="47" name="node_relu_2/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="48" name="node_relu_2/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="42400" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="49" name="node_relu_2/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="50" name="node_relu_2/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="42400" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="51" name="node_relu_2/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="52" name="Constant_127807" type="Const" version="opset1">
+			<data element_type="i8" shape="44, 44, 3, 3" offset="42404" size="17424" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="53" name="Convert_127808" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="54" name="Constant_127809" type="Const" version="opset1">
+			<data element_type="f32" shape="44, 1, 1, 1" offset="59828" size="176" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="55" name="node_Conv_298/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="56" name="node_Conv_298/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="1, 1" dilations="1, 1" pads_begin="1, 1" pads_end="1, 1" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="57" name="Reshape_65" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 44, 1, 1" offset="60004" size="176" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="58" name="node_Conv_298" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem_9">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="59" name="node_relu_3" type="ReLU" version="opset1">
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32" names="relu_3">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="60" name="node_relu_3/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="61" name="node_relu_3/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="60180" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="62" name="node_relu_3/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="63" name="node_relu_3/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="60180" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="64" name="node_relu_3/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="65" name="Constant_127811" type="Const" version="opset1">
+			<data element_type="i8" shape="44, 44, 3, 3" offset="60184" size="17424" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="66" name="Convert_127812" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="67" name="Constant_127813" type="Const" version="opset1">
+			<data element_type="f32" shape="44, 1, 1, 1" offset="77608" size="176" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="68" name="node_Conv_300/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="69" name="node_Conv_300/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="1, 1" dilations="1, 1" pads_begin="1, 1" pads_end="1, 1" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>44</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="70" name="Reshape_81" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 44, 1, 1" offset="77784" size="176" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="71" name="node_Conv_300" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem_12">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="72" name="node_Conv_300/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="77960" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="73" name="node_Conv_300/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="77964" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="74" name="node_Conv_300/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="77960" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="75" name="node_Conv_300/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="77964" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="76" name="node_Conv_300/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="77" name="node_add_121" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="add_121">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="78" name="node_relu_4" type="ReLU" version="opset1">
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32" names="relu_4">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="79" name="node_relu_4/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="80" name="node_relu_4/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="77968" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="81" name="node_relu_4/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="82" name="node_relu_4/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="77968" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="83" name="node_relu_4/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="84" name="Constant_127815" type="Const" version="opset1">
+			<data element_type="i8" shape="89, 44, 3, 3" offset="77972" size="35244" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>89</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="85" name="Convert_127816" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>89</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>89</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="86" name="Constant_127817" type="Const" version="opset1">
+			<data element_type="f32" shape="89, 1, 1, 1" offset="113216" size="356" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="87" name="node_Conv_302/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>89</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>89</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="88" name="node_Conv_302/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="2, 2" dilations="1, 1" pads_begin="1, 1" pads_end="1, 1" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>89</dim>
+					<dim>44</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="89" name="Reshape_98" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 89, 1, 1" offset="113572" size="356" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="90" name="node_Conv_302" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem_15">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="91" name="node_relu_5" type="ReLU" version="opset1">
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32" names="relu_5">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="92" name="node_relu_5/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="93" name="node_relu_5/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="113928" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="94" name="node_relu_5/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="95" name="node_relu_5/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="113928" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="96" name="node_relu_5/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="97" name="Constant_127819" type="Const" version="opset1">
+			<data element_type="i8" shape="89, 89, 3, 3" offset="113932" size="71289" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>89</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="98" name="Convert_127820" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>89</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>89</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="99" name="Constant_127821" type="Const" version="opset1">
+			<data element_type="f32" shape="89, 1, 1, 1" offset="185221" size="356" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="100" name="node_Conv_304/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>89</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>89</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="101" name="node_Conv_304/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="1, 1" dilations="1, 1" pads_begin="1, 1" pads_end="1, 1" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>89</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="102" name="Reshape_129" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 89, 1, 1" offset="185577" size="356" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="103" name="node_Conv_304" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem_18">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="104" name="node_Conv_304/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="185933" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="105" name="node_Conv_304/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="185937" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="106" name="node_Conv_304/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="185933" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="107" name="node_Conv_304/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="185937" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="108" name="node_Conv_304/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="109" name="Constant_127823" type="Const" version="opset1">
+			<data element_type="i8" shape="89, 44, 1, 1" offset="185941" size="3916" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>89</dim>
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="110" name="Convert_127824" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>89</dim>
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>89</dim>
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="111" name="Constant_127825" type="Const" version="opset1">
+			<data element_type="f32" shape="89, 1, 1, 1" offset="189857" size="356" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="112" name="node_Conv_306/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>89</dim>
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>89</dim>
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="113" name="node_Conv_306/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="2, 2" dilations="1, 1" pads_begin="0, 0" pads_end="0, 0" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>44</dim>
+					<dim>56</dim>
+					<dim>56</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>89</dim>
+					<dim>44</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="114" name="Reshape_113" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 89, 1, 1" offset="190213" size="356" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="115" name="node_Conv_306" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem_21">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="116" name="node_Conv_306/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="190569" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="117" name="node_Conv_306/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="190573" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="118" name="node_Conv_306/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="190569" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="119" name="node_Conv_306/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="190573" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="120" name="node_Conv_306/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="121" name="node_add_187" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="add_187">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="122" name="node_relu_6" type="ReLU" version="opset1">
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32" names="relu_6">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="123" name="node_relu_6/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="124" name="node_relu_6/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="190577" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="125" name="node_relu_6/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="126" name="node_relu_6/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="190577" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="127" name="node_relu_6/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="128" name="Constant_127827" type="Const" version="opset1">
+			<data element_type="i8" shape="89, 89, 3, 3" offset="190581" size="71289" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>89</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="129" name="Convert_127828" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>89</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>89</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="130" name="Constant_127829" type="Const" version="opset1">
+			<data element_type="f32" shape="89, 1, 1, 1" offset="261870" size="356" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="131" name="node_Conv_308/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>89</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>89</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="132" name="node_Conv_308/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="1, 1" dilations="1, 1" pads_begin="1, 1" pads_end="1, 1" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>89</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="133" name="Reshape_146" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 89, 1, 1" offset="262226" size="356" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="134" name="node_Conv_308" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem_24">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="135" name="node_relu_7" type="ReLU" version="opset1">
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32" names="relu_7">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="136" name="node_relu_7/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="137" name="node_relu_7/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="262582" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="138" name="node_relu_7/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="139" name="node_relu_7/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="262582" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="140" name="node_relu_7/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="141" name="Constant_127831" type="Const" version="opset1">
+			<data element_type="i8" shape="89, 89, 3, 3" offset="262586" size="71289" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>89</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="142" name="Convert_127832" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>89</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>89</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="143" name="Constant_127833" type="Const" version="opset1">
+			<data element_type="f32" shape="89, 1, 1, 1" offset="333875" size="356" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="144" name="node_Conv_310/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>89</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>89</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="145" name="node_Conv_310/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="1, 1" dilations="1, 1" pads_begin="1, 1" pads_end="1, 1" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>89</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="146" name="Reshape_162" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 89, 1, 1" offset="334231" size="356" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="147" name="node_Conv_310" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem_27">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="148" name="node_Conv_310/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="334587" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="149" name="node_Conv_310/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="334591" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="150" name="node_Conv_310/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="334587" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="151" name="node_Conv_310/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="334591" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="152" name="node_Conv_310/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="153" name="node_add_243" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="add_243">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="154" name="node_relu_8" type="ReLU" version="opset1">
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32" names="relu_8">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="155" name="node_relu_8/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="156" name="node_relu_8/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="334595" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="157" name="node_relu_8/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="158" name="node_relu_8/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="334595" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="159" name="node_relu_8/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="160" name="Constant_127835" type="Const" version="opset1">
+			<data element_type="i8" shape="179, 89, 3, 3" offset="334599" size="143379" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>179</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="161" name="Convert_127836" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>179</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>179</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="162" name="Constant_127837" type="Const" version="opset1">
+			<data element_type="f32" shape="179, 1, 1, 1" offset="477978" size="716" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="163" name="node_Conv_312/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>179</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>179</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="164" name="node_Conv_312/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="2, 2" dilations="1, 1" pads_begin="1, 1" pads_end="1, 1" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>179</dim>
+					<dim>89</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="165" name="Reshape_179" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 179, 1, 1" offset="478694" size="716" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="166" name="node_Conv_312" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem_30">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="167" name="node_relu_9" type="ReLU" version="opset1">
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32" names="relu_9">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="168" name="node_relu_9/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="169" name="node_relu_9/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="479410" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="170" name="node_relu_9/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="171" name="node_relu_9/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="479410" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="172" name="node_relu_9/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="173" name="Constant_127839" type="Const" version="opset1">
+			<data element_type="i8" shape="179, 179, 3, 3" offset="479414" size="288369" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>179</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="174" name="Convert_127840" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>179</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>179</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="175" name="Constant_127841" type="Const" version="opset1">
+			<data element_type="f32" shape="179, 1, 1, 1" offset="767783" size="716" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="176" name="node_Conv_314/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>179</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>179</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="177" name="node_Conv_314/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="1, 1" dilations="1, 1" pads_begin="1, 1" pads_end="1, 1" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>179</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="178" name="Reshape_210" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 179, 1, 1" offset="768499" size="716" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="179" name="node_Conv_314" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem_33">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="180" name="node_Conv_314/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="769215" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="181" name="node_Conv_314/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="769219" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="182" name="node_Conv_314/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="769215" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="183" name="node_Conv_314/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="769219" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="184" name="node_Conv_314/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="185" name="Constant_127843" type="Const" version="opset1">
+			<data element_type="i8" shape="179, 89, 1, 1" offset="769223" size="15931" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>179</dim>
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="186" name="Convert_127844" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>179</dim>
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>179</dim>
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="187" name="Constant_127845" type="Const" version="opset1">
+			<data element_type="f32" shape="179, 1, 1, 1" offset="785154" size="716" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="188" name="node_Conv_316/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>179</dim>
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>179</dim>
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="189" name="node_Conv_316/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="2, 2" dilations="1, 1" pads_begin="0, 0" pads_end="0, 0" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>89</dim>
+					<dim>28</dim>
+					<dim>28</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>179</dim>
+					<dim>89</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="190" name="Reshape_194" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 179, 1, 1" offset="785870" size="716" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="191" name="node_Conv_316" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem_36">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="192" name="node_Conv_316/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="786586" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="193" name="node_Conv_316/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="786590" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="194" name="node_Conv_316/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="786586" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="195" name="node_Conv_316/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="786590" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="196" name="node_Conv_316/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="197" name="node_add_309" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="add_309">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="198" name="node_relu_10" type="ReLU" version="opset1">
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32" names="relu_10">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="199" name="node_relu_10/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="200" name="node_relu_10/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="786594" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="201" name="node_relu_10/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="202" name="node_relu_10/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="786594" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="203" name="node_relu_10/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="204" name="Constant_127847" type="Const" version="opset1">
+			<data element_type="i8" shape="179, 179, 3, 3" offset="786598" size="288369" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>179</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="205" name="Convert_127848" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>179</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>179</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="206" name="Constant_127849" type="Const" version="opset1">
+			<data element_type="f32" shape="179, 1, 1, 1" offset="1074967" size="716" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="207" name="node_Conv_318/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>179</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>179</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="208" name="node_Conv_318/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="1, 1" dilations="1, 1" pads_begin="1, 1" pads_end="1, 1" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>179</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="209" name="Reshape_227" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 179, 1, 1" offset="1075683" size="716" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="210" name="node_Conv_318" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem_39">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="211" name="node_relu_11" type="ReLU" version="opset1">
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32" names="relu_11">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="212" name="node_relu_11/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="213" name="node_relu_11/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="1076399" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="214" name="node_relu_11/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="215" name="node_relu_11/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="1076399" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="216" name="node_relu_11/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="217" name="Constant_127851" type="Const" version="opset1">
+			<data element_type="i8" shape="179, 179, 3, 3" offset="1076403" size="288369" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>179</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="218" name="Convert_127852" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>179</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>179</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="219" name="Constant_127853" type="Const" version="opset1">
+			<data element_type="f32" shape="179, 1, 1, 1" offset="1364772" size="716" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="220" name="node_Conv_320/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>179</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>179</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="221" name="node_Conv_320/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="1, 1" dilations="1, 1" pads_begin="1, 1" pads_end="1, 1" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>179</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="222" name="Reshape_243" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 179, 1, 1" offset="1365488" size="716" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="223" name="node_Conv_320" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem_42">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="224" name="node_Conv_320/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="1366204" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="225" name="node_Conv_320/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="1366208" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="226" name="node_Conv_320/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="1366204" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="227" name="node_Conv_320/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="1366208" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="228" name="node_Conv_320/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="229" name="node_add_365" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="add_365">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="230" name="node_relu_12" type="ReLU" version="opset1">
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32" names="relu_12">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="231" name="node_relu_12/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="232" name="node_relu_12/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="1366212" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="233" name="node_relu_12/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="234" name="node_relu_12/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="1366212" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="235" name="node_relu_12/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="236" name="Constant_127855" type="Const" version="opset1">
+			<data element_type="i8" shape="358, 179, 3, 3" offset="1366216" size="576738" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>358</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="237" name="Convert_127856" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>358</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>358</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="238" name="Constant_127857" type="Const" version="opset1">
+			<data element_type="f32" shape="358, 1, 1, 1" offset="1942954" size="1432" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="239" name="node_Conv_322/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>358</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>358</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="240" name="node_Conv_322/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="2, 2" dilations="1, 1" pads_begin="1, 1" pads_end="1, 1" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>358</dim>
+					<dim>179</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="241" name="Reshape_260" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 358, 1, 1" offset="1944386" size="1432" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="242" name="node_Conv_322" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem_45">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="243" name="node_relu_13" type="ReLU" version="opset1">
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32" names="relu_13">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="244" name="node_relu_13/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="245" name="node_relu_13/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="1945818" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="246" name="node_relu_13/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="247" name="node_relu_13/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="1945818" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="248" name="node_relu_13/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="249" name="Constant_127859" type="Const" version="opset1">
+			<data element_type="i8" shape="358, 358, 3, 3" offset="1945822" size="1153476" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>358</dim>
+					<dim>358</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="250" name="Convert_127860" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>358</dim>
+					<dim>358</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>358</dim>
+					<dim>358</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="251" name="Constant_127861" type="Const" version="opset1">
+			<data element_type="f32" shape="358, 1, 1, 1" offset="3099298" size="1432" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="252" name="node_Conv_324/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>358</dim>
+					<dim>358</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>358</dim>
+					<dim>358</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="253" name="node_Conv_324/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="1, 1" dilations="1, 1" pads_begin="1, 1" pads_end="1, 1" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>358</dim>
+					<dim>358</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="254" name="Reshape_291" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 358, 1, 1" offset="3100730" size="1432" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="255" name="node_Conv_324" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem_48">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="256" name="node_Conv_324/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="3102162" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="257" name="node_Conv_324/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="3102166" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="258" name="node_Conv_324/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="3102162" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="259" name="node_Conv_324/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="3102166" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="260" name="node_Conv_324/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="261" name="Constant_127863" type="Const" version="opset1">
+			<data element_type="i8" shape="358, 179, 1, 1" offset="3102170" size="64082" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>358</dim>
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="262" name="Convert_127864" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>358</dim>
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>358</dim>
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="263" name="Constant_127865" type="Const" version="opset1">
+			<data element_type="f32" shape="358, 1, 1, 1" offset="3166252" size="1432" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="264" name="node_Conv_326/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>358</dim>
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>358</dim>
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="265" name="node_Conv_326/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="2, 2" dilations="1, 1" pads_begin="0, 0" pads_end="0, 0" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>179</dim>
+					<dim>14</dim>
+					<dim>14</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>358</dim>
+					<dim>179</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="266" name="Reshape_275" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 358, 1, 1" offset="3167684" size="1432" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="267" name="node_Conv_326" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem_51">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="268" name="node_Conv_326/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="3169116" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="269" name="node_Conv_326/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="3169120" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="270" name="node_Conv_326/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="3169116" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="271" name="node_Conv_326/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="3169120" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="272" name="node_Conv_326/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="273" name="node_add_431" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="add_431">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="274" name="node_relu_14" type="ReLU" version="opset1">
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32" names="relu_14">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="275" name="node_relu_14/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="276" name="node_relu_14/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="3169124" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="277" name="node_relu_14/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="278" name="node_relu_14/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="3169124" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="279" name="node_relu_14/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="280" name="Constant_127867" type="Const" version="opset1">
+			<data element_type="i8" shape="358, 358, 3, 3" offset="3169128" size="1153476" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>358</dim>
+					<dim>358</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="281" name="Convert_127868" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>358</dim>
+					<dim>358</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>358</dim>
+					<dim>358</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="282" name="Constant_127869" type="Const" version="opset1">
+			<data element_type="f32" shape="358, 1, 1, 1" offset="4322604" size="1432" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="283" name="node_Conv_328/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>358</dim>
+					<dim>358</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>358</dim>
+					<dim>358</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="284" name="node_Conv_328/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="1, 1" dilations="1, 1" pads_begin="1, 1" pads_end="1, 1" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>358</dim>
+					<dim>358</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="285" name="Reshape_308" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 358, 1, 1" offset="4324036" size="1432" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="286" name="node_Conv_328" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem_54">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="287" name="node_relu_15" type="ReLU" version="opset1">
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32" names="relu_15">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="288" name="node_relu_15/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="289" name="node_relu_15/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="4325468" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="290" name="node_relu_15/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="291" name="node_relu_15/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="4325468" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="292" name="node_relu_15/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="293" name="Constant_127871" type="Const" version="opset1">
+			<data element_type="i8" shape="358, 358, 3, 3" offset="4325472" size="1153476" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>358</dim>
+					<dim>358</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="294" name="Convert_127872" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>358</dim>
+					<dim>358</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>358</dim>
+					<dim>358</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="295" name="Constant_127873" type="Const" version="opset1">
+			<data element_type="f32" shape="358, 1, 1, 1" offset="5478948" size="1432" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="296" name="node_Conv_330/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>358</dim>
+					<dim>358</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>358</dim>
+					<dim>358</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="297" name="node_Conv_330/WithoutBiases" type="Convolution" version="opset1">
+			<data strides="1, 1" dilations="1, 1" pads_begin="1, 1" pads_end="1, 1" auto_pad="explicit" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>358</dim>
+					<dim>358</dim>
+					<dim>3</dim>
+					<dim>3</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="298" name="Reshape_324" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 358, 1, 1" offset="5480380" size="1432" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="299" name="node_Conv_330" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="getitem_57">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="300" name="node_Conv_330/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="5481812" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="301" name="node_Conv_330/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="5481816" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="302" name="node_Conv_330/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="5481812" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="303" name="node_Conv_330/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="5481816" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="304" name="node_Conv_330/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="305" name="node_add_487" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="add_487">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="306" name="node_relu_16" type="ReLU" version="opset1">
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32" names="relu_16">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="307" name="node_relu_16/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="308" name="node_relu_16/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="5481820" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="309" name="node_relu_16/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="310" name="node_relu_16/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="5481820" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="311" name="node_relu_16/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="312" name="val_227" type="Const" version="opset1">
+			<data element_type="i64" shape="2" offset="5481824" size="16" />
+			<output>
+				<port id="0" precision="I64" names="val_227">
+					<dim>2</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="313" name="node_mean" type="ReduceMean" version="opset1">
+			<data keep_dims="true" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>7</dim>
+					<dim>7</dim>
+				</port>
+				<port id="1" precision="I64">
+					<dim>2</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="mean">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="314" name="node_mean/fq_output_0/input_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="315" name="node_mean/fq_output_0/input_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="5481840" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="316" name="node_mean/fq_output_0/output_low" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="6828" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="317" name="node_mean/fq_output_0/output_high" type="Const" version="opset1">
+			<data element_type="f32" shape="" offset="5481840" size="4" />
+			<output>
+				<port id="0" precision="FP32" />
+			</output>
+		</layer>
+		<layer id="318" name="node_mean/fq_output_0" type="FakeQuantize" version="opset1">
+			<data levels="256" auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+				<port id="1" precision="FP32" />
+				<port id="2" precision="FP32" />
+				<port id="3" precision="FP32" />
+				<port id="4" precision="FP32" />
+			</input>
+			<output>
+				<port id="5" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="319" name="Concat_775" type="Const" version="opset1">
+			<data element_type="i64" shape="2" offset="5481844" size="16" />
+			<output>
+				<port id="0" precision="I64">
+					<dim>2</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="320" name="view" type="Reshape" version="opset1">
+			<data special_zero="false" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+					<dim>1</dim>
+					<dim>1</dim>
+				</port>
+				<port id="1" precision="I64">
+					<dim>2</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="view">
+					<dim>-1</dim>
+					<dim>358</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="321" name="Constant_127875" type="Const" version="opset1">
+			<data element_type="i8" shape="10, 358" offset="5481860" size="3580" />
+			<output>
+				<port id="0" precision="I8">
+					<dim>10</dim>
+					<dim>358</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="322" name="Convert_127876" type="Convert" version="opset1">
+			<data destination_type="f32" />
+			<input>
+				<port id="0" precision="I8">
+					<dim>10</dim>
+					<dim>358</dim>
+				</port>
+			</input>
+			<output>
+				<port id="1" precision="FP32">
+					<dim>10</dim>
+					<dim>358</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="323" name="Constant_127877" type="Const" version="opset1">
+			<data element_type="f32" shape="10, 1" offset="5485440" size="40" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>10</dim>
+					<dim>1</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="324" name="node_linear/WithoutBiases/fq_weights_1" type="Multiply" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>10</dim>
+					<dim>358</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>10</dim>
+					<dim>1</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>10</dim>
+					<dim>358</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="325" name="node_linear/WithoutBiases" type="MatMul" version="opset1">
+			<data transpose_a="false" transpose_b="true" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>358</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>10</dim>
+					<dim>358</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32">
+					<dim>-1</dim>
+					<dim>10</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="326" name="Constant_2929" type="Const" version="opset1">
+			<data element_type="f32" shape="1, 10" offset="5485480" size="40" />
+			<output>
+				<port id="0" precision="FP32">
+					<dim>1</dim>
+					<dim>10</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="327" name="logits" type="Add" version="opset1">
+			<data auto_broadcast="numpy" />
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>10</dim>
+				</port>
+				<port id="1" precision="FP32">
+					<dim>1</dim>
+					<dim>10</dim>
+				</port>
+			</input>
+			<output>
+				<port id="2" precision="FP32" names="logits">
+					<dim>-1</dim>
+					<dim>10</dim>
+				</port>
+			</output>
+		</layer>
+		<layer id="328" name="logits/sink_port_0" type="Result" version="opset1" output_names="logits">
+			<input>
+				<port id="0" precision="FP32">
+					<dim>-1</dim>
+					<dim>10</dim>
+				</port>
+			</input>
+		</layer>
+	</layers>
+	<edges>
+		<edge from-layer="0" from-port="0" to-layer="5" to-port="0" />
+		<edge from-layer="1" from-port="0" to-layer="5" to-port="1" />
+		<edge from-layer="2" from-port="0" to-layer="5" to-port="2" />
+		<edge from-layer="3" from-port="0" to-layer="5" to-port="3" />
+		<edge from-layer="4" from-port="0" to-layer="5" to-port="4" />
+		<edge from-layer="5" from-port="5" to-layer="10" to-port="0" />
+		<edge from-layer="6" from-port="0" to-layer="7" to-port="0" />
+		<edge from-layer="7" from-port="1" to-layer="9" to-port="0" />
+		<edge from-layer="8" from-port="0" to-layer="9" to-port="1" />
+		<edge from-layer="9" from-port="2" to-layer="10" to-port="1" />
+		<edge from-layer="10" from-port="2" to-layer="12" to-port="0" />
+		<edge from-layer="11" from-port="0" to-layer="12" to-port="1" />
+		<edge from-layer="12" from-port="2" to-layer="13" to-port="0" />
+		<edge from-layer="13" from-port="1" to-layer="18" to-port="0" />
+		<edge from-layer="14" from-port="0" to-layer="18" to-port="1" />
+		<edge from-layer="15" from-port="0" to-layer="18" to-port="2" />
+		<edge from-layer="16" from-port="0" to-layer="18" to-port="3" />
+		<edge from-layer="17" from-port="0" to-layer="18" to-port="4" />
+		<edge from-layer="18" from-port="5" to-layer="19" to-port="0" />
+		<edge from-layer="19" from-port="1" to-layer="24" to-port="0" />
+		<edge from-layer="19" from-port="1" to-layer="45" to-port="1" />
+		<edge from-layer="20" from-port="0" to-layer="21" to-port="0" />
+		<edge from-layer="21" from-port="1" to-layer="23" to-port="0" />
+		<edge from-layer="22" from-port="0" to-layer="23" to-port="1" />
+		<edge from-layer="23" from-port="2" to-layer="24" to-port="1" />
+		<edge from-layer="24" from-port="2" to-layer="26" to-port="0" />
+		<edge from-layer="25" from-port="0" to-layer="26" to-port="1" />
+		<edge from-layer="26" from-port="2" to-layer="27" to-port="0" />
+		<edge from-layer="27" from-port="1" to-layer="32" to-port="0" />
+		<edge from-layer="28" from-port="0" to-layer="32" to-port="1" />
+		<edge from-layer="29" from-port="0" to-layer="32" to-port="2" />
+		<edge from-layer="30" from-port="0" to-layer="32" to-port="3" />
+		<edge from-layer="31" from-port="0" to-layer="32" to-port="4" />
+		<edge from-layer="32" from-port="5" to-layer="37" to-port="0" />
+		<edge from-layer="33" from-port="0" to-layer="34" to-port="0" />
+		<edge from-layer="34" from-port="1" to-layer="36" to-port="0" />
+		<edge from-layer="35" from-port="0" to-layer="36" to-port="1" />
+		<edge from-layer="36" from-port="2" to-layer="37" to-port="1" />
+		<edge from-layer="37" from-port="2" to-layer="39" to-port="0" />
+		<edge from-layer="38" from-port="0" to-layer="39" to-port="1" />
+		<edge from-layer="39" from-port="2" to-layer="44" to-port="0" />
+		<edge from-layer="40" from-port="0" to-layer="44" to-port="1" />
+		<edge from-layer="41" from-port="0" to-layer="44" to-port="2" />
+		<edge from-layer="42" from-port="0" to-layer="44" to-port="3" />
+		<edge from-layer="43" from-port="0" to-layer="44" to-port="4" />
+		<edge from-layer="44" from-port="5" to-layer="45" to-port="0" />
+		<edge from-layer="45" from-port="2" to-layer="46" to-port="0" />
+		<edge from-layer="46" from-port="1" to-layer="51" to-port="0" />
+		<edge from-layer="47" from-port="0" to-layer="51" to-port="1" />
+		<edge from-layer="48" from-port="0" to-layer="51" to-port="2" />
+		<edge from-layer="49" from-port="0" to-layer="51" to-port="3" />
+		<edge from-layer="50" from-port="0" to-layer="51" to-port="4" />
+		<edge from-layer="51" from-port="5" to-layer="56" to-port="0" />
+		<edge from-layer="51" from-port="5" to-layer="77" to-port="1" />
+		<edge from-layer="52" from-port="0" to-layer="53" to-port="0" />
+		<edge from-layer="53" from-port="1" to-layer="55" to-port="0" />
+		<edge from-layer="54" from-port="0" to-layer="55" to-port="1" />
+		<edge from-layer="55" from-port="2" to-layer="56" to-port="1" />
+		<edge from-layer="56" from-port="2" to-layer="58" to-port="0" />
+		<edge from-layer="57" from-port="0" to-layer="58" to-port="1" />
+		<edge from-layer="58" from-port="2" to-layer="59" to-port="0" />
+		<edge from-layer="59" from-port="1" to-layer="64" to-port="0" />
+		<edge from-layer="60" from-port="0" to-layer="64" to-port="1" />
+		<edge from-layer="61" from-port="0" to-layer="64" to-port="2" />
+		<edge from-layer="62" from-port="0" to-layer="64" to-port="3" />
+		<edge from-layer="63" from-port="0" to-layer="64" to-port="4" />
+		<edge from-layer="64" from-port="5" to-layer="69" to-port="0" />
+		<edge from-layer="65" from-port="0" to-layer="66" to-port="0" />
+		<edge from-layer="66" from-port="1" to-layer="68" to-port="0" />
+		<edge from-layer="67" from-port="0" to-layer="68" to-port="1" />
+		<edge from-layer="68" from-port="2" to-layer="69" to-port="1" />
+		<edge from-layer="69" from-port="2" to-layer="71" to-port="0" />
+		<edge from-layer="70" from-port="0" to-layer="71" to-port="1" />
+		<edge from-layer="71" from-port="2" to-layer="76" to-port="0" />
+		<edge from-layer="72" from-port="0" to-layer="76" to-port="1" />
+		<edge from-layer="73" from-port="0" to-layer="76" to-port="2" />
+		<edge from-layer="74" from-port="0" to-layer="76" to-port="3" />
+		<edge from-layer="75" from-port="0" to-layer="76" to-port="4" />
+		<edge from-layer="76" from-port="5" to-layer="77" to-port="0" />
+		<edge from-layer="77" from-port="2" to-layer="78" to-port="0" />
+		<edge from-layer="78" from-port="1" to-layer="83" to-port="0" />
+		<edge from-layer="79" from-port="0" to-layer="83" to-port="1" />
+		<edge from-layer="80" from-port="0" to-layer="83" to-port="2" />
+		<edge from-layer="81" from-port="0" to-layer="83" to-port="3" />
+		<edge from-layer="82" from-port="0" to-layer="83" to-port="4" />
+		<edge from-layer="83" from-port="5" to-layer="88" to-port="0" />
+		<edge from-layer="83" from-port="5" to-layer="113" to-port="0" />
+		<edge from-layer="84" from-port="0" to-layer="85" to-port="0" />
+		<edge from-layer="85" from-port="1" to-layer="87" to-port="0" />
+		<edge from-layer="86" from-port="0" to-layer="87" to-port="1" />
+		<edge from-layer="87" from-port="2" to-layer="88" to-port="1" />
+		<edge from-layer="88" from-port="2" to-layer="90" to-port="0" />
+		<edge from-layer="89" from-port="0" to-layer="90" to-port="1" />
+		<edge from-layer="90" from-port="2" to-layer="91" to-port="0" />
+		<edge from-layer="91" from-port="1" to-layer="96" to-port="0" />
+		<edge from-layer="92" from-port="0" to-layer="96" to-port="1" />
+		<edge from-layer="93" from-port="0" to-layer="96" to-port="2" />
+		<edge from-layer="94" from-port="0" to-layer="96" to-port="3" />
+		<edge from-layer="95" from-port="0" to-layer="96" to-port="4" />
+		<edge from-layer="96" from-port="5" to-layer="101" to-port="0" />
+		<edge from-layer="97" from-port="0" to-layer="98" to-port="0" />
+		<edge from-layer="98" from-port="1" to-layer="100" to-port="0" />
+		<edge from-layer="99" from-port="0" to-layer="100" to-port="1" />
+		<edge from-layer="100" from-port="2" to-layer="101" to-port="1" />
+		<edge from-layer="101" from-port="2" to-layer="103" to-port="0" />
+		<edge from-layer="102" from-port="0" to-layer="103" to-port="1" />
+		<edge from-layer="103" from-port="2" to-layer="108" to-port="0" />
+		<edge from-layer="104" from-port="0" to-layer="108" to-port="1" />
+		<edge from-layer="105" from-port="0" to-layer="108" to-port="2" />
+		<edge from-layer="106" from-port="0" to-layer="108" to-port="3" />
+		<edge from-layer="107" from-port="0" to-layer="108" to-port="4" />
+		<edge from-layer="108" from-port="5" to-layer="121" to-port="0" />
+		<edge from-layer="109" from-port="0" to-layer="110" to-port="0" />
+		<edge from-layer="110" from-port="1" to-layer="112" to-port="0" />
+		<edge from-layer="111" from-port="0" to-layer="112" to-port="1" />
+		<edge from-layer="112" from-port="2" to-layer="113" to-port="1" />
+		<edge from-layer="113" from-port="2" to-layer="115" to-port="0" />
+		<edge from-layer="114" from-port="0" to-layer="115" to-port="1" />
+		<edge from-layer="115" from-port="2" to-layer="120" to-port="0" />
+		<edge from-layer="116" from-port="0" to-layer="120" to-port="1" />
+		<edge from-layer="117" from-port="0" to-layer="120" to-port="2" />
+		<edge from-layer="118" from-port="0" to-layer="120" to-port="3" />
+		<edge from-layer="119" from-port="0" to-layer="120" to-port="4" />
+		<edge from-layer="120" from-port="5" to-layer="121" to-port="1" />
+		<edge from-layer="121" from-port="2" to-layer="122" to-port="0" />
+		<edge from-layer="122" from-port="1" to-layer="127" to-port="0" />
+		<edge from-layer="123" from-port="0" to-layer="127" to-port="1" />
+		<edge from-layer="124" from-port="0" to-layer="127" to-port="2" />
+		<edge from-layer="125" from-port="0" to-layer="127" to-port="3" />
+		<edge from-layer="126" from-port="0" to-layer="127" to-port="4" />
+		<edge from-layer="127" from-port="5" to-layer="132" to-port="0" />
+		<edge from-layer="127" from-port="5" to-layer="153" to-port="1" />
+		<edge from-layer="128" from-port="0" to-layer="129" to-port="0" />
+		<edge from-layer="129" from-port="1" to-layer="131" to-port="0" />
+		<edge from-layer="130" from-port="0" to-layer="131" to-port="1" />
+		<edge from-layer="131" from-port="2" to-layer="132" to-port="1" />
+		<edge from-layer="132" from-port="2" to-layer="134" to-port="0" />
+		<edge from-layer="133" from-port="0" to-layer="134" to-port="1" />
+		<edge from-layer="134" from-port="2" to-layer="135" to-port="0" />
+		<edge from-layer="135" from-port="1" to-layer="140" to-port="0" />
+		<edge from-layer="136" from-port="0" to-layer="140" to-port="1" />
+		<edge from-layer="137" from-port="0" to-layer="140" to-port="2" />
+		<edge from-layer="138" from-port="0" to-layer="140" to-port="3" />
+		<edge from-layer="139" from-port="0" to-layer="140" to-port="4" />
+		<edge from-layer="140" from-port="5" to-layer="145" to-port="0" />
+		<edge from-layer="141" from-port="0" to-layer="142" to-port="0" />
+		<edge from-layer="142" from-port="1" to-layer="144" to-port="0" />
+		<edge from-layer="143" from-port="0" to-layer="144" to-port="1" />
+		<edge from-layer="144" from-port="2" to-layer="145" to-port="1" />
+		<edge from-layer="145" from-port="2" to-layer="147" to-port="0" />
+		<edge from-layer="146" from-port="0" to-layer="147" to-port="1" />
+		<edge from-layer="147" from-port="2" to-layer="152" to-port="0" />
+		<edge from-layer="148" from-port="0" to-layer="152" to-port="1" />
+		<edge from-layer="149" from-port="0" to-layer="152" to-port="2" />
+		<edge from-layer="150" from-port="0" to-layer="152" to-port="3" />
+		<edge from-layer="151" from-port="0" to-layer="152" to-port="4" />
+		<edge from-layer="152" from-port="5" to-layer="153" to-port="0" />
+		<edge from-layer="153" from-port="2" to-layer="154" to-port="0" />
+		<edge from-layer="154" from-port="1" to-layer="159" to-port="0" />
+		<edge from-layer="155" from-port="0" to-layer="159" to-port="1" />
+		<edge from-layer="156" from-port="0" to-layer="159" to-port="2" />
+		<edge from-layer="157" from-port="0" to-layer="159" to-port="3" />
+		<edge from-layer="158" from-port="0" to-layer="159" to-port="4" />
+		<edge from-layer="159" from-port="5" to-layer="164" to-port="0" />
+		<edge from-layer="159" from-port="5" to-layer="189" to-port="0" />
+		<edge from-layer="160" from-port="0" to-layer="161" to-port="0" />
+		<edge from-layer="161" from-port="1" to-layer="163" to-port="0" />
+		<edge from-layer="162" from-port="0" to-layer="163" to-port="1" />
+		<edge from-layer="163" from-port="2" to-layer="164" to-port="1" />
+		<edge from-layer="164" from-port="2" to-layer="166" to-port="0" />
+		<edge from-layer="165" from-port="0" to-layer="166" to-port="1" />
+		<edge from-layer="166" from-port="2" to-layer="167" to-port="0" />
+		<edge from-layer="167" from-port="1" to-layer="172" to-port="0" />
+		<edge from-layer="168" from-port="0" to-layer="172" to-port="1" />
+		<edge from-layer="169" from-port="0" to-layer="172" to-port="2" />
+		<edge from-layer="170" from-port="0" to-layer="172" to-port="3" />
+		<edge from-layer="171" from-port="0" to-layer="172" to-port="4" />
+		<edge from-layer="172" from-port="5" to-layer="177" to-port="0" />
+		<edge from-layer="173" from-port="0" to-layer="174" to-port="0" />
+		<edge from-layer="174" from-port="1" to-layer="176" to-port="0" />
+		<edge from-layer="175" from-port="0" to-layer="176" to-port="1" />
+		<edge from-layer="176" from-port="2" to-layer="177" to-port="1" />
+		<edge from-layer="177" from-port="2" to-layer="179" to-port="0" />
+		<edge from-layer="178" from-port="0" to-layer="179" to-port="1" />
+		<edge from-layer="179" from-port="2" to-layer="184" to-port="0" />
+		<edge from-layer="180" from-port="0" to-layer="184" to-port="1" />
+		<edge from-layer="181" from-port="0" to-layer="184" to-port="2" />
+		<edge from-layer="182" from-port="0" to-layer="184" to-port="3" />
+		<edge from-layer="183" from-port="0" to-layer="184" to-port="4" />
+		<edge from-layer="184" from-port="5" to-layer="197" to-port="0" />
+		<edge from-layer="185" from-port="0" to-layer="186" to-port="0" />
+		<edge from-layer="186" from-port="1" to-layer="188" to-port="0" />
+		<edge from-layer="187" from-port="0" to-layer="188" to-port="1" />
+		<edge from-layer="188" from-port="2" to-layer="189" to-port="1" />
+		<edge from-layer="189" from-port="2" to-layer="191" to-port="0" />
+		<edge from-layer="190" from-port="0" to-layer="191" to-port="1" />
+		<edge from-layer="191" from-port="2" to-layer="196" to-port="0" />
+		<edge from-layer="192" from-port="0" to-layer="196" to-port="1" />
+		<edge from-layer="193" from-port="0" to-layer="196" to-port="2" />
+		<edge from-layer="194" from-port="0" to-layer="196" to-port="3" />
+		<edge from-layer="195" from-port="0" to-layer="196" to-port="4" />
+		<edge from-layer="196" from-port="5" to-layer="197" to-port="1" />
+		<edge from-layer="197" from-port="2" to-layer="198" to-port="0" />
+		<edge from-layer="198" from-port="1" to-layer="203" to-port="0" />
+		<edge from-layer="199" from-port="0" to-layer="203" to-port="1" />
+		<edge from-layer="200" from-port="0" to-layer="203" to-port="2" />
+		<edge from-layer="201" from-port="0" to-layer="203" to-port="3" />
+		<edge from-layer="202" from-port="0" to-layer="203" to-port="4" />
+		<edge from-layer="203" from-port="5" to-layer="208" to-port="0" />
+		<edge from-layer="203" from-port="5" to-layer="229" to-port="1" />
+		<edge from-layer="204" from-port="0" to-layer="205" to-port="0" />
+		<edge from-layer="205" from-port="1" to-layer="207" to-port="0" />
+		<edge from-layer="206" from-port="0" to-layer="207" to-port="1" />
+		<edge from-layer="207" from-port="2" to-layer="208" to-port="1" />
+		<edge from-layer="208" from-port="2" to-layer="210" to-port="0" />
+		<edge from-layer="209" from-port="0" to-layer="210" to-port="1" />
+		<edge from-layer="210" from-port="2" to-layer="211" to-port="0" />
+		<edge from-layer="211" from-port="1" to-layer="216" to-port="0" />
+		<edge from-layer="212" from-port="0" to-layer="216" to-port="1" />
+		<edge from-layer="213" from-port="0" to-layer="216" to-port="2" />
+		<edge from-layer="214" from-port="0" to-layer="216" to-port="3" />
+		<edge from-layer="215" from-port="0" to-layer="216" to-port="4" />
+		<edge from-layer="216" from-port="5" to-layer="221" to-port="0" />
+		<edge from-layer="217" from-port="0" to-layer="218" to-port="0" />
+		<edge from-layer="218" from-port="1" to-layer="220" to-port="0" />
+		<edge from-layer="219" from-port="0" to-layer="220" to-port="1" />
+		<edge from-layer="220" from-port="2" to-layer="221" to-port="1" />
+		<edge from-layer="221" from-port="2" to-layer="223" to-port="0" />
+		<edge from-layer="222" from-port="0" to-layer="223" to-port="1" />
+		<edge from-layer="223" from-port="2" to-layer="228" to-port="0" />
+		<edge from-layer="224" from-port="0" to-layer="228" to-port="1" />
+		<edge from-layer="225" from-port="0" to-layer="228" to-port="2" />
+		<edge from-layer="226" from-port="0" to-layer="228" to-port="3" />
+		<edge from-layer="227" from-port="0" to-layer="228" to-port="4" />
+		<edge from-layer="228" from-port="5" to-layer="229" to-port="0" />
+		<edge from-layer="229" from-port="2" to-layer="230" to-port="0" />
+		<edge from-layer="230" from-port="1" to-layer="235" to-port="0" />
+		<edge from-layer="231" from-port="0" to-layer="235" to-port="1" />
+		<edge from-layer="232" from-port="0" to-layer="235" to-port="2" />
+		<edge from-layer="233" from-port="0" to-layer="235" to-port="3" />
+		<edge from-layer="234" from-port="0" to-layer="235" to-port="4" />
+		<edge from-layer="235" from-port="5" to-layer="265" to-port="0" />
+		<edge from-layer="235" from-port="5" to-layer="240" to-port="0" />
+		<edge from-layer="236" from-port="0" to-layer="237" to-port="0" />
+		<edge from-layer="237" from-port="1" to-layer="239" to-port="0" />
+		<edge from-layer="238" from-port="0" to-layer="239" to-port="1" />
+		<edge from-layer="239" from-port="2" to-layer="240" to-port="1" />
+		<edge from-layer="240" from-port="2" to-layer="242" to-port="0" />
+		<edge from-layer="241" from-port="0" to-layer="242" to-port="1" />
+		<edge from-layer="242" from-port="2" to-layer="243" to-port="0" />
+		<edge from-layer="243" from-port="1" to-layer="248" to-port="0" />
+		<edge from-layer="244" from-port="0" to-layer="248" to-port="1" />
+		<edge from-layer="245" from-port="0" to-layer="248" to-port="2" />
+		<edge from-layer="246" from-port="0" to-layer="248" to-port="3" />
+		<edge from-layer="247" from-port="0" to-layer="248" to-port="4" />
+		<edge from-layer="248" from-port="5" to-layer="253" to-port="0" />
+		<edge from-layer="249" from-port="0" to-layer="250" to-port="0" />
+		<edge from-layer="250" from-port="1" to-layer="252" to-port="0" />
+		<edge from-layer="251" from-port="0" to-layer="252" to-port="1" />
+		<edge from-layer="252" from-port="2" to-layer="253" to-port="1" />
+		<edge from-layer="253" from-port="2" to-layer="255" to-port="0" />
+		<edge from-layer="254" from-port="0" to-layer="255" to-port="1" />
+		<edge from-layer="255" from-port="2" to-layer="260" to-port="0" />
+		<edge from-layer="256" from-port="0" to-layer="260" to-port="1" />
+		<edge from-layer="257" from-port="0" to-layer="260" to-port="2" />
+		<edge from-layer="258" from-port="0" to-layer="260" to-port="3" />
+		<edge from-layer="259" from-port="0" to-layer="260" to-port="4" />
+		<edge from-layer="260" from-port="5" to-layer="273" to-port="0" />
+		<edge from-layer="261" from-port="0" to-layer="262" to-port="0" />
+		<edge from-layer="262" from-port="1" to-layer="264" to-port="0" />
+		<edge from-layer="263" from-port="0" to-layer="264" to-port="1" />
+		<edge from-layer="264" from-port="2" to-layer="265" to-port="1" />
+		<edge from-layer="265" from-port="2" to-layer="267" to-port="0" />
+		<edge from-layer="266" from-port="0" to-layer="267" to-port="1" />
+		<edge from-layer="267" from-port="2" to-layer="272" to-port="0" />
+		<edge from-layer="268" from-port="0" to-layer="272" to-port="1" />
+		<edge from-layer="269" from-port="0" to-layer="272" to-port="2" />
+		<edge from-layer="270" from-port="0" to-layer="272" to-port="3" />
+		<edge from-layer="271" from-port="0" to-layer="272" to-port="4" />
+		<edge from-layer="272" from-port="5" to-layer="273" to-port="1" />
+		<edge from-layer="273" from-port="2" to-layer="274" to-port="0" />
+		<edge from-layer="274" from-port="1" to-layer="279" to-port="0" />
+		<edge from-layer="275" from-port="0" to-layer="279" to-port="1" />
+		<edge from-layer="276" from-port="0" to-layer="279" to-port="2" />
+		<edge from-layer="277" from-port="0" to-layer="279" to-port="3" />
+		<edge from-layer="278" from-port="0" to-layer="279" to-port="4" />
+		<edge from-layer="279" from-port="5" to-layer="284" to-port="0" />
+		<edge from-layer="279" from-port="5" to-layer="305" to-port="1" />
+		<edge from-layer="280" from-port="0" to-layer="281" to-port="0" />
+		<edge from-layer="281" from-port="1" to-layer="283" to-port="0" />
+		<edge from-layer="282" from-port="0" to-layer="283" to-port="1" />
+		<edge from-layer="283" from-port="2" to-layer="284" to-port="1" />
+		<edge from-layer="284" from-port="2" to-layer="286" to-port="0" />
+		<edge from-layer="285" from-port="0" to-layer="286" to-port="1" />
+		<edge from-layer="286" from-port="2" to-layer="287" to-port="0" />
+		<edge from-layer="287" from-port="1" to-layer="292" to-port="0" />
+		<edge from-layer="288" from-port="0" to-layer="292" to-port="1" />
+		<edge from-layer="289" from-port="0" to-layer="292" to-port="2" />
+		<edge from-layer="290" from-port="0" to-layer="292" to-port="3" />
+		<edge from-layer="291" from-port="0" to-layer="292" to-port="4" />
+		<edge from-layer="292" from-port="5" to-layer="297" to-port="0" />
+		<edge from-layer="293" from-port="0" to-layer="294" to-port="0" />
+		<edge from-layer="294" from-port="1" to-layer="296" to-port="0" />
+		<edge from-layer="295" from-port="0" to-layer="296" to-port="1" />
+		<edge from-layer="296" from-port="2" to-layer="297" to-port="1" />
+		<edge from-layer="297" from-port="2" to-layer="299" to-port="0" />
+		<edge from-layer="298" from-port="0" to-layer="299" to-port="1" />
+		<edge from-layer="299" from-port="2" to-layer="304" to-port="0" />
+		<edge from-layer="300" from-port="0" to-layer="304" to-port="1" />
+		<edge from-layer="301" from-port="0" to-layer="304" to-port="2" />
+		<edge from-layer="302" from-port="0" to-layer="304" to-port="3" />
+		<edge from-layer="303" from-port="0" to-layer="304" to-port="4" />
+		<edge from-layer="304" from-port="5" to-layer="305" to-port="0" />
+		<edge from-layer="305" from-port="2" to-layer="306" to-port="0" />
+		<edge from-layer="306" from-port="1" to-layer="311" to-port="0" />
+		<edge from-layer="307" from-port="0" to-layer="311" to-port="1" />
+		<edge from-layer="308" from-port="0" to-layer="311" to-port="2" />
+		<edge from-layer="309" from-port="0" to-layer="311" to-port="3" />
+		<edge from-layer="310" from-port="0" to-layer="311" to-port="4" />
+		<edge from-layer="311" from-port="5" to-layer="313" to-port="0" />
+		<edge from-layer="312" from-port="0" to-layer="313" to-port="1" />
+		<edge from-layer="313" from-port="2" to-layer="318" to-port="0" />
+		<edge from-layer="314" from-port="0" to-layer="318" to-port="1" />
+		<edge from-layer="315" from-port="0" to-layer="318" to-port="2" />
+		<edge from-layer="316" from-port="0" to-layer="318" to-port="3" />
+		<edge from-layer="317" from-port="0" to-layer="318" to-port="4" />
+		<edge from-layer="318" from-port="5" to-layer="320" to-port="0" />
+		<edge from-layer="319" from-port="0" to-layer="320" to-port="1" />
+		<edge from-layer="320" from-port="2" to-layer="325" to-port="0" />
+		<edge from-layer="321" from-port="0" to-layer="322" to-port="0" />
+		<edge from-layer="322" from-port="1" to-layer="324" to-port="0" />
+		<edge from-layer="323" from-port="0" to-layer="324" to-port="1" />
+		<edge from-layer="324" from-port="2" to-layer="325" to-port="1" />
+		<edge from-layer="325" from-port="2" to-layer="327" to-port="0" />
+		<edge from-layer="326" from-port="0" to-layer="327" to-port="1" />
+		<edge from-layer="327" from-port="2" to-layer="328" to-port="0" />
+	</edges>
+	<rt_info>
+		<info name="OpenVINO Runtime" value="2026.3.0-22451-8a17657b995-releases/2026/3" />
+		<Runtime_version value="2026.3.0-22451-8a17657b995-releases/2026/3" />
+		<conversion_parameters>
+			<input_model value="DIR\shrinkwrap_s1c_simplified.onnx" />
+			<is_python_object value="False" />
+		</conversion_parameters>
+		<nncf>
+			<friendly_names_were_updated value="True" />
+			<quantization>
+				<advanced_parameters value="{}" />
+				<fast_bias_correction value="True" />
+				<ignored_scope value="None" />
+				<model_type value="None" />
+				<preset value="None" />
+				<subset_size value="300" />
+				<target_device value="ANY" />
+			</quantization>
+			<version value="3.3.0" />
+		</nncf>
+	</rt_info>
+</net>

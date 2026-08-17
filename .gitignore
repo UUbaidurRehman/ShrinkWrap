@@ -1,0 +1,60 @@
+# ─────────────────────────────────────────────────────────────
+# Model artifacts — never commit these.
+# GitHub rejects files over 100 MB and warns over 50 MB, and a repo
+# that accumulates a checkpoint per stage for 8 weeks becomes unusable.
+# The checkpoints are reproducible from kaggle/A_finetune_gpu.py;
+# the numbers derived from them live in results/scoreboard.csv, which
+# is the part actually worth versioning.
+# ─────────────────────────────────────────────────────────────
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.pb
+*.h5
+*.ckpt
+*.safetensors
+*.engine
+
+# ── Datasets and archives ────────────────────────────────────
+data/
+imagenette*/
+imagewoof*/
+*.tgz
+*.tar.gz
+*.zip
+*.JPEG
+*.jpeg
+*.jpg
+*.png
+!docs/**/*.png          # keep diagrams and figures for the README
+
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# ── Experiment tracking / logs ───────────────────────────────
+wandb/
+mlruns/
+runs/
+lightning_logs/
+*.log
+
+# ── Office temp files (Word lock files start with ~$) ────────
+~$*
+*.tmp
+
+# ── OS / editor ──────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# ── Not mine to publish ──────────────────────────────────────
+sample-ProjectIdea.docx

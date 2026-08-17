@@ -1,0 +1,5 @@
+tag,size_mb,size_gz_mb,params,params_nonzero,sparsity_pct,bytes_per_param,gmacs,lat_p50_ms,lat_p95_ms,top1,retention
+S0-baseline,44.804,41.567,11181642,11181642,0.0,4.007,1.822,29.664,35.223,97.45,100.0
+S1a-unstructured-50pct,44.804,24.294,11181642,5595626,49.96,4.007,1.822,29.87,33.562,96.38,98.9
+S1b-structured-30pct,21.925,20.336,5465146,5465146,0.0,4.012,0.905,21.194,23.913,26.32,27.01
+S1c-structured-30pct-finetuned,21.925,20.334,5465146,5465146,0.0,4.012,0.905,20.934,22.737,94.32,96.79

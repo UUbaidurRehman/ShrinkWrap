@@ -1,0 +1,4 @@
+tag,device,model,size_mb,lat_p50_ms,lat_p95_ms,top1
+EDGE-ov-fp32,CPU,r18_fp32.xml,21.91,48.84,165.96,94.78
+EDGE-ov-fp16,CPU,r18_fp16.xml,11.01,23.26,42.40,94.78
+EDGE-ov-int8,CPU,r18_int8.xml,5.64,15.09,30.17,94.57
